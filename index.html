@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mahitha ❤️ Forever</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh; /* Changed from height to min-height for scrolling */
+  background: radial-gradient(circle, #ff9a9e, #fad0c4);
+  overflow-x: hidden; /* Prevent side-scroll */
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* TITLE */
+.title {
+  position: relative; /* Changed from absolute for mobile flow */
+  margin-bottom: 20px;
+  font-size: clamp(22px, 5vw, 32px); /* Responsive font size */
+  color: white;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* CARDS CONTAINER */
+.container {
+  display: flex;
+  flex-wrap: wrap; /* CRITICAL: Allows cards to stack on phones */
+  justify-content: center;
+  gap: 15px;
+  perspective: 1200px;
+  width: 100%;
+}
+
+.card {
+  width: 140px; /* Adjusted for mobile width */
+  height: 200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.5s; /* Faster flip for better feel */
+  cursor: pointer;
+}
+
+.card.flipped { transform: rotateY(180deg); }
+
+.side {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.back { transform: rotateY(180deg); }
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: -1;
+  animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* MESSAGE */
+.message {
+  margin-top: 30px;
+  font-size: clamp(16px, 4vw, 24px);
+  color: rgb(234, 58, 93);
+  text-align: center;
+  max-width: 90%;
+  min-height: 60px; /* Keeps layout stable while typing */
+  line-height: 1.4;
+}
+
+/* BUTTONS */
+.choice-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+  z-index: 999;
+}
+
+.btn {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 40px;
+  cursor: pointer;
+  border: 2px solid white;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.btn.yes {
+  background: #ff4d6d;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Sparkles */
+.spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: gold;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+@keyframes explode { to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+
+/* Desktop-only hover */
+@media (min-width: 768px) {
+  .card { width: 200px; height: 250px; }
+  .btn:hover { transform: scale(1.1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">Happy Valentine’s Day, Mahitha ❤️</div>
+
+<div class="container">
+  <div class="card" onclick="this.classList.toggle('flipped')">
+    <div class="side front"><img src="card1-front.png"></div>
+    <div class="side back"><img src="card1-back.png"></div>
+  </div>
+  <div class="card" onclick="this.classList.toggle('flipped')">
+    <div class="side front"><img src="card2-front.png"></div>
+    <div class="side back"><img src="card2-back.png"></div>
+  </div>
+  <div class="card" onclick="this.classList.toggle('flipped')">
+    <div class="side front"><img src="card3-front.png"></div>
+    <div class="side back"><img src="card3-back.png"></div>
+  </div>
+</div>
+
+<div class="message" id="msg"></div>
+
+<div class="choice-buttons">
+  <button class="btn yes" onclick="celebrate()">YES ❤️</button>
+  <button class="btn no" onclick="noClicked()">NO 🙈</button>
+</div>
+
+<audio id="music" src="romantic.mp3" loop></audio>
+
+<script>
+/* HEARTS */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*90+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}, 500);
+
+/* MUSIC AUTO-PLAY ON FIRST TAP */
+document.body.addEventListener('click', () => {
+  const m = document.getElementById("music");
+  if(m.paused) m.play();
+}, { once: true });
+
+/* TYPING MESSAGE */
+const text = "I love you Mahitha ❤️ Forever & Always. Do you love me too? 😘";
+let charIdx = 0;
+function type() {
+  if (charIdx < text.length) {
+    document.getElementById("msg").textContent += text[charIdx++];
+    setTimeout(type, 70);
+  }
+}
+setTimeout(type, 2000);
+
+/* FIREWORKS & REDIRECT */
+function celebrate() {
+  for(let i=0; i<50; i++) {
+    const s = document.createElement("div");
+    s.className = "spark";
+    s.style.left = "50vw"; s.style.top = "50vh";
+    s.style.setProperty("--x", (Math.random()*400-200)+"px");
+    s.style.setProperty("--y", (Math.random()*400-200)+"px");
+    document.body.appendChild(s);
+  }
+  setTimeout(() => {
+    window.location.href = "https://sandeepgaddam4-byte.github.io/mahitha_mobile1/";
+  }, 1000);
+}
+
+function noClicked() {
+  alert("No is not an option for my Mahitha! 😜❤️");
+}
+</script>
+</body>
+</html>
